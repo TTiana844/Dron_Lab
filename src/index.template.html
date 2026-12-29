@@ -95,6 +95,8 @@ details{margin:6px 0}summary{cursor:pointer;color:var(--acc);font-weight:500}
 .modal.on{display:flex}.modal .box{background:#fff;border:.5px solid var(--line2);border-radius:var(--rl);padding:18px 20px;max-width:760px;width:100%}
 .stat{display:inline-block;margin-right:18px}
 .hpill-book{background:#0C447C;color:#CFE6FB;text-decoration:none}.hpill-book:hover{background:#0F5A9E}
+.hpill-teacher{background:#fff;color:#26215C;font-size:13px;font-weight:600;padding:7px 16px;gap:7px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:background .15s,transform .15s}.hpill-teacher i{font-size:16px}.hpill-teacher:hover{background:#EEEDFE;transform:translateY(-1px)}.hpill-teacher:focus-visible{outline:2px solid #FAC775;outline-offset:2px}
+.pintbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.pintbl td,.pintbl th{padding:6px 8px;border-bottom:.5px solid var(--bd,#ddd);text-align:left}
 .banner{border-radius:var(--rl);overflow:hidden;border:.5px solid var(--acc2);margin-bottom:14px;line-height:0}.banner svg{width:100%;height:auto;display:block}
 .lead{font-size:16px;line-height:1.7;max-width:70ch;margin:0 0 14px}
 .ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
@@ -130,7 +132,7 @@ details{margin:6px 0}summary{cursor:pointer;color:var(--acc);font-weight:500}
 <span class="hpill hpill-teal"><i class="ti ti-users" style="font-size:11px" aria-hidden="true"></i>Aj tímovo</span>
 <span class="hpill hpill-purple"><i class="ti ti-user" style="font-size:11px" aria-hidden="true"></i>Individuálne</span>
 <span class="hpill hpill-amber"><i class="ti ti-sparkles" style="font-size:11px" aria-hidden="true"></i>Komentár trénera ku každému pokusu</span>
-<span class="hpill hpill-purple"><i class="ti ti-school" style="font-size:11px" aria-hidden="true"></i>Učiteľský prehľad</span>
+<a href="#ucitel" id="lnkT" class="hpill hpill-teacher"><i class="ti ti-school" aria-hidden="true"></i><span>Učiteľský prehľad</span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
 <a href="#sec-entry" id="lnkEntry" class="hpill hpill-book"><i class="ti ti-key" style="font-size:11px" aria-hidden="true"></i>Mám kód triedy</a></div></div>
 <div class="hero-stats"><div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">lekcie</div></div><div class="hstat"><div class="hstat-n">9</div><div class="hstat-l">úloh</div></div><div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">úrovne</div></div><div class="hstat"><div class="hstat-n">1–5</div><div class="hstat-l">známka</div></div></div></div>
 <div class="hero-stripe"><div class="stripe-item"><i class="ti ti-plane" aria-hidden="true"></i>Vzlet a tvar</div><div class="stripe-item"><i class="ti ti-ruler-2" aria-hidden="true"></i>Odstup</div><div class="stripe-item"><i class="ti ti-gauge" aria-hidden="true"></i>Rýchlosť</div><div class="stripe-item"><i class="ti ti-shield-check" aria-hidden="true"></i>Výška a priestor</div><div class="stripe-item"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i>Priradenie dronov</div></div>
@@ -183,12 +185,12 @@ details{margin:6px 0}summary{cursor:pointer;color:var(--acc);font-weight:500}
 <div id="t-panel" hidden>
 <div class="card"><div class="row" id="t-bar"></div><div id="t-stats" class="leg" style="margin-top:10px"></div></div>
 <div class="tw"><table class="tbl" id="t-tbl"></table></div>
-<p class="leg">Klikni na bunku žiaka a lekcie: uvidíš všetky pokusy s komentármi a môžeš prepísať známku. ✎ = ručná známka, 👥 = tímové odovzdanie.</p>
+<p class="leg">Klikni na bunku žiaka a lekcie: uvidíš všetky pokusy s komentármi a môžeš prepísať známku. ✎ = ručná známka, 👥 = tímové odovzdanie, 🚩 = pokus o ovplyvnenie AI (poznámku AI nedostala).</p>
 </div>
 <div class="modal" id="t-modal"><div class="box" id="t-box"></div></div>
 <div class="modal" id="c-modal"><div class="box" id="c-box"></div></div>
 </section>
-<p class="leg">Čísla odstupov, rýchlostí a výšok sú učebné hodnoty, nie skutočné predpisy. <a href="#ucitel" id="lnkT" style="color:var(--mut)">Učiteľ</a></p>
+<p class="leg">Čísla odstupov, rýchlostí a výšok sú učebné hodnoty, nie skutočné predpisy. </p>
 </main>
 <script>
 /*__DRON__*/
@@ -205,8 +207,12 @@ const INFO={
 "2.1":{A:["Prípad A: Show je príliš vysoko","Show stúpa nad povolenú výšku. Čiarkovaná čiara hore ukazuje strop. Zníž show.","Zníž show tak, aby celý kruh zostal pod čiarkovanou čiarou."],B:["Prípad B: Show zasahuje do zakázaného priestoru","Vpravo je zakázaný priestor. Posuň show mimo neho.","Posúvaj show doľava, kým celý kruh nebude vľavo od červeného obdĺžnika."],C:["Prípad C: Viac chýb naraz","Show je príliš vysoko aj zasahuje do zakázaného priestoru. Oprav obe chyby. Ak kruh príliš zmenšíš, drony sa začnú tlačiť.","Kruh musí byť pod stropom aj mimo červeného priestoru."]},
 "2.2":{A:["Prípad A: Dráhy sa križujú","Kruh sa mení na hviezdu, ale mnohé drony letia na opačnú stranu. Biele čiary sú ich dráhy. Vyber posun, pri ktorom sa nekrižujú.","Posúvaj posuvník, kým nebudú čiary krátke a zhruba rovnobežné."],B:["Prípad B: Štvorec","Kruh sa mení na štvorec. Nájdi posun, pri ktorom sa drony nezrazia a nelietajú príliš rýchlo.","Najkratšia dráha nemusí byť najlepšia. Skúšaj blízke hodnoty."],C:["Prípad C: Zlé priradenie aj krátka zmena","Hviezda má zlé priradenie aj príliš krátku zmenu. Oprav oboje.","Najprv skráť dráhy posunom, potom predĺž trvanie zmeny."]}};
 const KEY="dronlab.v1";
-let S={code:"",sid:"",mode:"solo",mates:[],by:"",lesson:"1.2",caseId:"A",level:0,params:{},note:"",tab:"sim",cfg:null,mine:null,res:null,busy:false,err:""};
+let S={code:"",sid:"",pin:"",pinMsg:"",mode:"solo",mates:[],by:"",lesson:"1.2",caseId:"A",level:0,params:{},note:"",tab:"sim",cfg:null,mine:null,res:null,busy:false,err:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+try{S.pin=sessionStorage.getItem("dronlab.pin")||""}catch(e){}   // PIN sa drží len počas karty prehliadača, nie natrvalo
+const PINMSG={pin_wrong:l=>"Nesprávny PIN."+(l!=null?" Zostáva "+l+(l===1?" pokus.":l>=2&&l<=4?" pokusy.":" pokusov."):""),pin_locked:()=>"Príliš veľa nesprávnych PIN. Skús to znova o 5 minút.",pin_nopin:()=>"Pre tvoje meno ešte nie je vytvorený PIN. Požiadaj učiteľa.",pin_format:()=>"Zadaj svoj 4-ciferný PIN.",pin_noconfig:()=>"Server nemá nastavený PIN. Povedz to učiteľovi."};
+const pinText=(r,l)=>(PINMSG[r]||(()=>"PIN sa nepodarilo overiť. Skús znova."))(l);
+const clearPin=()=>{S.pin="";try{sessionStorage.removeItem("dronlab.pin")}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({code:S.code,sid:S.sid,mode:S.mode,mates:S.mates,by:S.by,lesson:S.lesson,caseId:S.caseId,level:S.level,params:S.params}))}catch(e){}};
 const normCode=v=>String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
 const students=()=>S.cfg&&S.cfg.ok?S.cfg.cls.students:[],nameOf=id=>(students().find(s=>s.id===id)||{}).name||"?";
@@ -220,27 +226,32 @@ async function loadCfg(){const code=normCode(S.code);if(!code){S.cfg={ok:false,r
 try{const r=await fetch("/api/config?code="+encodeURIComponent(code),{cache:"no-store"});S.cfg=await r.json()}catch(e){S.cfg={ok:false,reason:"offline"}}
 if(S.cfg.reason==="bad_code"){S.code="";save()}
 if(S.cfg.ok&&S.sid&&!students().some(s=>s.id===S.sid)){S.sid="";S.mates=[];save()}}
-async function loadMine(){if(!S.cfg||!S.cfg.ok||!S.sid)return;try{const r=await fetch("/api/mine?code="+encodeURIComponent(S.code)+"&studentId="+encodeURIComponent(S.sid),{cache:"no-store"});S.mine=await r.json()}catch(e){S.mine=null}}
+async function loadMine(){if(!S.cfg||!S.cfg.ok||!S.sid)return;try{const r=await fetch("/api/mine",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({code:S.code,studentId:S.sid,pin:S.pin})});S.mine=await r.json()}catch(e){S.mine=null}}
 function renderEntry(){const ok=S.cfg&&S.cfg.ok;
 $("#sec-entry").hidden=!!(ok&&S.sid);$("#sec-main").hidden=!(ok&&S.sid);$("#sec-home").hidden=!!(ok&&S.sid);$("#lnkEntry").style.display=ok&&S.sid?"none":"";
 $("#who").innerHTML=ok&&S.sid?esc(S.cfg.cls.name)+" · <b>"+esc(nameOf(S.sid))+'</b> <button class="sh" id="chg" style="padding:3px 10px;font-size:14px">Zmeniť</button>':"";
-if(ok&&S.sid){$("#chg").onclick=()=>{S.code="";S.sid="";S.mates=[];S.mine=null;S.res=null;S.cfg={ok:false,reason:"need_code"};save();renderEntry()};return}
+if(ok&&S.sid){$("#chg").onclick=()=>{S.code="";S.sid="";S.mates=[];S.mine=null;S.res=null;clearPin();S.cfg={ok:false,reason:"need_code"};save();renderEntry()};return}
 const b=$("#entry-body");
 if(!S.cfg){$("#entry-h").textContent="Načítavam…";b.innerHTML="";return}
 if(!ok){$("#entry-h").textContent="Zadaj kód svojej triedy";const r=S.cfg.reason,msg=r==="bad_code"?"Tento kód triedy nesedí. Skontroluj ho a skús znova.":r==="no_db"?"Server nemá pripojenú databázu. Povedz to učiteľovi.":r==="offline"||r==="db_error"?"Nepodarilo sa načítať triedu. Skontroluj pripojenie.":"";
 b.innerHTML='<p class="leg">Kód ti dal učiteľ.</p><div class="row"><input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="characters" aria-label="Kód triedy" style="text-transform:uppercase"><button class="go" id="codeGo">Pokračuj</button></div>'+(msg?'<p class="err">'+msg+"</p>":"");
 const go=()=>{const c=normCode($("#code").value);if(c.length<4){$("#code").focus();return}S.code=c;S.cfg=null;save();renderEntry();boot()};$("#codeGo").onclick=go;$("#code").onkeydown=e=>{if(e.key==="Enter")go()};return}
 $("#entry-h").textContent="Trieda "+S.cfg.cls.name+": kto si?";
-b.innerHTML='<div class="row"><select id="pick" aria-label="Tvoje meno"><option value="">— vyber svoje meno —</option>'+students().map(s=>'<option value="'+s.id+'">'+esc(s.name)+"</option>").join("")+'</select><button class="go" id="pickGo">Pokračuj</button></div>';
-$("#pickGo").onclick=()=>{const v=$("#pick").value;if(!v)return;S.sid=v;S.by=v;save();renderEntry();enter()}}
+b.innerHTML='<p class="leg">Vyber svoje meno a zadaj osobný PIN, ktorý ti dal učiteľ. PIN pozná len ty — chráni tvoje odovzdania.</p><div class="row"><select id="pick" aria-label="Tvoje meno"><option value="">— vyber svoje meno —</option>'+students().map(s=>'<option value="'+s.id+'">'+esc(s.name)+"</option>").join("")+'</select><input type="password" inputmode="numeric" autocomplete="off" maxlength="4" id="pin" placeholder="PIN" aria-label="Osobný PIN" style="max-width:110px;letter-spacing:4px"><button class="go" id="pickGo">Pokračuj</button></div><p class="err" id="pin-e">'+esc(S.pinMsg||"")+"</p>";S.pinMsg="";
+const pgo=async()=>{const v=$("#pick").value,p=$("#pin").value.trim(),e=$("#pin-e");if(!v){$("#pick").focus();return}
+if(!/^\d{4}$/.test(p)){e.textContent=pinText("pin_format");$("#pin").focus();return}
+$("#pickGo").disabled=true;e.textContent="";S.sid=v;S.by=v;S.pin=p;await loadMine();
+if(S.mine&&S.mine.ok){try{sessionStorage.setItem("dronlab.pin",p)}catch(x){}save();renderEntry();enter();return}
+const why=S.mine&&S.mine.reason,left=S.mine&&S.mine.left;S.sid="";S.by="";clearPin();S.mine=null;save();$("#pickGo").disabled=false;e.textContent=why?pinText(why,left):"Nepodarilo sa spojiť so serverom. Skús znova.";$("#pin").value="";$("#pin").focus()};
+$("#pickGo").onclick=pgo;$("#pin").onkeydown=ev=>{if(ev.key==="Enter")pgo()}}
 /* ---------- tím ---------- */
 function renderTeam(){const others=students().filter(s=>s.id!==S.sid),team=S.mode==="team";
 $("#team-sum").textContent=team?"Tím: "+members().map(nameOf).join(", ")+" · odovzdáva "+nameOf(S.by||S.sid):"Pracuješ samostatne (klikni, ak pracujete v tíme)";
 $("#team-body").innerHTML='<div class="row"><label><input type="radio" name="mode" value="solo" '+(team?"":"checked")+'> Samostatne</label><label><input type="radio" name="mode" value="team" '+(team?"checked":"")+'> V tíme (odovzdanie platí všetkým členom)</label></div>'+
-(team?'<p class="leg" style="margin:10px 0 4px">Vyber spolužiakov (najviac 3):</p><div class="row">'+others.map(s=>'<label class="sh"><input type="checkbox" class="mate" value="'+s.id+'" '+(S.mates.includes(s.id)?"checked":"")+'> '+esc(s.name)+"</label>").join("")+'</div><p class="leg" style="margin:10px 0 4px">Kto z tímu odovzdáva:</p><select id="by">'+members().map(id=>'<option value="'+id+'" '+(id===(S.by||S.sid)?"selected":"")+">"+esc(nameOf(id))+"</option>").join("")+"</select>":"");
+(team?'<p class="leg" style="margin:10px 0 4px">Vyber spolužiakov (najviac 3):</p><div class="row">'+others.map(s=>'<label class="sh"><input type="checkbox" class="mate" value="'+s.id+'" '+(S.mates.includes(s.id)?"checked":"")+'> '+esc(s.name)+"</label>").join("")+'</div><p class="leg" style="margin:10px 0 4px">Odovzdáva <b>'+esc(nameOf(S.sid))+"</b> (tvojím PIN-om) — odovzdanie sa započíta celému tímu.</p>":"");
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{S.mode=r.value;if(S.mode==="solo"){S.mates=[];S.by=S.sid}save();renderTeam()});
 document.querySelectorAll(".mate").forEach(c=>c.onchange=()=>{const v=c.value;if(c.checked){if(S.mates.length>=3){c.checked=false;return}S.mates.push(v)}else S.mates=S.mates.filter(x=>x!==v);if(!members().includes(S.by))S.by=S.sid;save();renderTeam()});
-if($("#by"))$("#by").onchange=e=>{S.by=e.target.value;save();renderTeam()}}
+}
 /* ---------- navigácia, parametre ---------- */
 const cellState=(l,lv,c)=>S.mine&&S.mine.ok?(S.mine.lessons[l].cells[lv][CI(c)]):null,CI=c=>"ABC".indexOf(c);
 const stIco=s=>s==="ok"?'<span class="ok">'+ico("ok")+"</span>":s==="try"?'<span class="warn">'+ico("try")+"</span>":'<span class="leg">'+ico("todo")+"</span>";
@@ -326,8 +337,8 @@ else if(r.comment)h+='<div class="ai"><b>Komentár trénera</b><br>'+esc(r.comme
 else h+='<p class="leg">Toto vidíš len ty. Učiteľ dostane až odovzdanie.</p>';box.innerHTML=h}
 $("#btnLocal").onclick=()=>{const e=evaluate(S.lesson,S.caseId,S.level,paramsObj());S.res=e.error?{error:e.error}:{local:true,rows:e.rows,pass:e.pass};renderResult()};
 async function submit(){if(S.busy)return;S.busy=true;$("#btnSubmit").disabled=true;S.res=null;renderResult();
-try{const by=S.mode==="team"?(members().includes(S.by)?S.by:S.sid):S.sid;
-const r=await fetch("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({meta:{code:S.code,classId:S.cfg.cls.id,members:members(),by,lesson:S.lesson,caseId:S.caseId,level:S.level,params:paramsObj(),note:$("#note").value.slice(0,300)}})});
+try{const by=S.sid;S.by=S.sid;
+const r=await fetch("/api/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({meta:{code:S.code,classId:S.cfg.cls.id,members:members(),by,pin:S.pin,lesson:S.lesson,caseId:S.caseId,level:S.level,params:paramsObj(),note:$("#note").value.slice(0,300)}})});
 const d=await r.json().catch(()=>({}));S.res=r.ok?d:{error:d.error||"Odovzdanie sa nepodarilo."};if(r.ok)await loadMine()}
 catch(e){S.res={error:"Nepodarilo sa spojiť so serverom. Skontroluj pripojenie."}}
 S.busy=false;$("#btnSubmit").disabled=false;renderResult();renderNav();if(S.tab==="mine")renderMine()}
@@ -352,11 +363,11 @@ async function tLogin(){const pw=$("#t-pw").value;if(!pw)return;T.pw=pw;$("#t-er
 async function tLoad(id){try{T.ov=await tApi("overview",{classId:id||T.classId||undefined});T.classId=T.ov.cls?T.ov.cls.id:""}catch(e){$("#t-err").textContent=e.message}tView()}
 function tLogout(){T.pw="";T.ov=null;try{sessionStorage.removeItem("dronlab.pw")}catch(e){}tView()}
 const cellTxt=cs=>{const n=cs.filter(x=>x==="ok").length,tr=cs.filter(Boolean).length;return!tr?'<span class="leg">–</span>':'<span class="'+(n===3?"ok":n>0?"warn":"bad")+'">'+n+"/3</span>"};
-const gradeTxt=d=>d.grade?'<span class="gr '+GCOL(d.grade)+'" title="'+fmt(d.points,1)+' b.'+(d.lastBy?", naposledy odovzdal "+esc(d.lastBy):"")+'">'+d.grade+"</span>"+(d.ovr?" ✎":"")+(d.team?" 👥":""):'<span class="leg">–</span>';
+const gradeTxt=d=>d.grade?'<span class="gr '+GCOL(d.grade)+'" title="'+fmt(d.points,1)+' b.'+(d.lastBy?", naposledy odovzdal "+esc(d.lastBy):"")+'">'+d.grade+"</span>"+(d.ovr?" ✎":"")+(d.team?" 👥":"")+(d.review?' <span title="Pokus o ovplyvnenie AI — pozri detail">🚩</span>':""):'<span class="leg">–</span>';
 function tView(){const login=!T.pw||!T.ov;$("#t-login").hidden=!login;$("#t-panel").hidden=login;if(T.pw&&!T.ov&&!tView.l){tView.l=1;tLoad().then(()=>{tView.l=0});return}if(login)return;
-const o=T.ov,cls=o.cls;
+const o=T.ov,cls=o.cls,miss=cls?cls.students.filter(s=>s.name&&!(o.pinHas||{})[s.id]).length:0;
 $("#t-bar").innerHTML=(o.classes.length?'<select id="t-cls" aria-label="Trieda">'+o.classes.map(c=>'<option value="'+c.id+'" '+(cls&&c.id===cls.id?"selected":"")+">"+esc(c.name)+" ("+c.count+")</option>").join("")+"</select>":'<span class="leg">Zatiaľ nie je žiadna trieda.</span>')+
-(cls?'<span class="leg">Kód triedy: <b id="t-code" style="font-size:20px;letter-spacing:.08em">'+esc(cls.code)+'</b></span><button class="sh" id="t-copy">Kopírovať</button><button class="sh" id="t-newcode">Nový kód</button><button class="sh" id="t-edit">Upraviť zoznam</button>':"")+
+(cls?'<span class="leg">Kód triedy: <b id="t-code" style="font-size:20px;letter-spacing:.08em">'+esc(cls.code)+'</b></span><button class="sh" id="t-copy">Kopírovať</button><button class="sh" id="t-newcode">Nový kód</button><button class="sh" id="t-edit">Upraviť zoznam</button><button class="go" id="t-pins">PIN-y žiakov'+(miss?" (chýba "+miss+")":"")+'</button>':"")+
 '<button class="sh" id="t-new">Nová trieda</button>'+(cls?'<button class="sh" id="t-csv">Export CSV</button><button class="sh" id="t-csvall">Export všetkých tried</button><button class="sh" id="t-del">Zmazať triedu</button>':"")+'<button class="sh" id="t-refresh">Obnoviť</button><button class="sh" id="t-out">Odhlásiť</button>';
 const tb=o.table||[],gs=tb.flatMap(r=>LIDS.map(l=>r.lessons[l].grade).filter(Boolean)),avg=gs.length?fmt(gs.reduce((a,b)=>a+b,0)/gs.length,2):"–";
 $("#t-stats").innerHTML='<span class="stat">Žiakov: <b>'+tb.length+'</b></span><span class="stat">Priemerná známka z lekcií: <b>'+avg+"</b></span>";
@@ -366,7 +377,7 @@ const B=(id,f)=>{const e=$(id);if(e)e.onclick=f};
 if($("#t-cls"))$("#t-cls").onchange=e=>tLoad(e.target.value);
 B("#t-copy",()=>{try{navigator.clipboard.writeText(cls.code)}catch(e){}});
 B("#t-newcode",async()=>{if(confirm("Starý kód prestane fungovať. Pokračovať?")){try{await tApi("newCode",{classId:cls.id});tLoad()}catch(e){alert(e.message)}}});
-B("#t-edit",()=>classDlg(true));B("#t-new",()=>classDlg(false));B("#t-refresh",()=>tLoad());B("#t-out",tLogout);
+B("#t-edit",()=>classDlg(true));B("#t-pins",()=>pinDlg());B("#t-new",()=>classDlg(false));B("#t-refresh",()=>tLoad());B("#t-out",tLogout);
 B("#t-del",async()=>{if(confirm("Zmazať triedu "+cls.name+"? Odstránia sa aj odovzdania a známky vo VŠETKÝCH projektoch, ktoré zdieľajú túto databázu (Dron Lab, Insta360, Launchpad a ďalšie). Toto sa nedá vrátiť.")){try{await tApi("deleteClass",{classId:cls.id});T.classId="";tLoad()}catch(e){alert(e.message)}}});
 B("#t-csv",()=>csv(tb,cls.name));B("#t-csvall",async()=>{try{const a=await tApi("overview",{classId:cls.id,all:true});csv(a.tableAll,"vsetky-triedy")}catch(e){alert(e.message)}});
 $("#t-tbl").querySelectorAll("td.c").forEach(td=>td.onclick=()=>detail(td.dataset.s,td.dataset.l))}
@@ -377,19 +388,32 @@ function closeM(){$("#t-modal").classList.remove("on");$("#c-modal").classList.r
 function detail(sid,l){const o=T.ov,cls=o.cls,row=o.table.find(r=>r.id===sid),d=row.lessons[l],nm=id=>(cls.students.find(s=>s.id===id)||{}).name||"?";
 const recs=o.subs.filter(r=>r.lesson===l&&r.members.includes(sid)).sort((a,b)=>(a.level-b.level)||a.caseId.localeCompare(b.caseId));
 const att=recs.length?recs.map(r=>{const best=[...r.attempts].reverse().find(a=>a.pass);return'<h3 style="margin:14px 0 4px">'+LV[r.level]+" · Prípad "+r.caseId+(r.solved?' <span class="ok">'+ico("ok")+"</span>":"")+(r.members.length>1?' <span class="leg">👥 '+r.members.map(nm).map(esc).join(", ")+"</span>":"")+' <button class="sh" data-del="'+esc(r.key)+'" style="padding:2px 8px;font-size:13px">Zmazať</button></h3>'+
-[...r.attempts].reverse().map(a=>"<details><summary>"+esc(a.date)+" "+esc(a.time)+" · "+(a.pass?"prešlo":"neprešlo")+(a===best?" ★":"")+(a.byName?" · odovzdal "+esc(a.byName):"")+"</summary><div style='padding:6px 0'>"+rowsHtml(a.rows||[])+'<div class="leg">Nastavenie: '+Object.entries(a.params||{}).map(([k,v])=>(PN[k]?PN[k][0]:k)+" "+v).join(", ")+"</div>"+(a.note?'<p class="leg">Poznámka žiaka: '+esc(a.note)+"</p>":"")+(a.comment?'<div class="ai"><b>Komentár trénera</b><br>'+esc(a.comment)+"</div>":a.aiErr?'<div class="warnbox">Komentár sa nevytvoril: '+esc(a.aiErr)+"</div>":"")+"</div></details>").join("")}).join(""):'<p class="leg">Zatiaľ žiadne odovzdania.</p>';
+[...r.attempts].reverse().map(a=>"<details><summary>"+esc(a.date)+" "+esc(a.time)+" · "+(a.pass?"prešlo":"neprešlo")+(a===best?" ★":"")+(a.byName?" · odovzdal "+esc(a.byName):"")+(a.review?" · 🚩 pokus o ovplyvnenie AI":"")+"</summary><div style='padding:6px 0'>"+rowsHtml(a.rows||[])+'<div class="leg">Nastavenie: '+Object.entries(a.params||{}).map(([k,v])=>(PN[k]?PN[k][0]:k)+" "+v).join(", ")+"</div>"+(a.note?'<p class="leg">Poznámka žiaka: '+esc(a.note)+(a.review?" <b>(AI ju nedostala, obsahuje pokyn pre AI)</b>":"")+"</p>":"")+(a.comment?'<div class="ai"><b>Komentár trénera</b><br>'+esc(a.comment)+"</div>":a.aiErr?'<div class="warnbox">Komentár sa nevytvoril: '+esc(a.aiErr)+"</div>":"")+"</div></details>").join("")}).join(""):'<p class="leg">Zatiaľ žiadne odovzdania.</p>';
 $("#t-box").innerHTML='<div class="row" style="justify-content:space-between"><h2>'+esc(row.name)+" · "+LNAME[l]+'</h2><button class="sh" id="m-x">Zavrieť</button></div>'+
 '<p>Body: <b>'+fmt(d.points,1)+"</b> · vypočítaná známka: <b>"+(d.calc??"–")+"</b>"+(d.ovr?" · ručná: <b>"+d.ovr.grade+"</b>"+(d.ovr.note?" ("+esc(d.ovr.note)+")":""):"")+"</p>"+
 '<div class="row"><select id="o-g" aria-label="Ručná známka"><option value="">bez ručného prepisu</option>'+[1,2,3,4,5].map(g=>"<option "+(d.ovr&&d.ovr.grade===g?"selected":"")+">"+g+"</option>").join("")+'</select><input type="text" id="o-n" maxlength="300" placeholder="Poznámka" value="'+esc(d.ovr?d.ovr.note:"")+'" style="flex:1;min-width:160px"><button class="go" id="o-s">Uložiť známku</button></div><p class="err" id="o-e"></p>'+att;
 $("#t-modal").classList.add("on");$("#m-x").onclick=closeM;
 $("#o-s").onclick=async()=>{try{await tApi("override",{classId:cls.id,studentId:sid,lessonId:l,grade:$("#o-g").value||null,note:$("#o-n").value});closeM();tLoad()}catch(e){$("#o-e").textContent=e.message}};
 $("#t-box").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("Zmazať toto odovzdanie aj s históriou pokusov?")){try{await tApi("deleteSubmission",{classId:cls.id,key:b.dataset.del});closeM();tLoad()}catch(e){alert(e.message)}}})}
+function printPins(r,cls){const w=window.open("","_blank");if(!w){alert("Prehliadač zablokoval nové okno. Povoľ vyskakovacie okná a skús znova.");return}
+w.document.write('<!doctype html><meta charset="utf-8"><title>PIN-y '+esc(cls.name)+'</title><style>body{font-family:system-ui,sans-serif;margin:12mm}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.t{border:1px dashed #888;border-radius:6px;padding:6mm;break-inside:avoid;font-size:13px}.n{font-weight:700;font-size:15px}.p{font-size:30px;letter-spacing:.25em;font-weight:700;margin:4mm 0}@media print{button{display:none}}</style><button onclick="print()">Tlačiť</button><div class="g">'+r.pins.map(p=>'<div class="t"><div class="n">'+esc(p.name)+'</div><div>Trieda '+esc(cls.name)+' · kód triedy <b>'+esc(cls.code)+'</b></div><div class="p">'+p.pin+'</div><div>Dron Lab: '+esc(location.origin)+'</div><div style="color:#666;margin-top:2mm">PIN nikomu nehovor.</div></div>').join("")+"</div>");w.document.close()}
+function pinDlg(res){const o=T.ov,cls=o.cls,st=cls.students.filter(s=>s.name),has=o.pinHas||{},miss=st.filter(s=>!has[s.id]).length;
+const body=res?'<p class="leg">Vytvorené PIN-y vidíš <b>iba teraz</b> (v databáze ostane len hash). Vytlač lístky alebo si PIN-y skopíruj a potom okno zavri.</p><table class="pintbl"><thead><tr><th>Meno</th><th>PIN</th></tr></thead><tbody>'+res.pins.map(p=>"<tr><td>"+esc(p.name)+'</td><td><b style="letter-spacing:.2em;font-size:16px">'+p.pin+"</b></td></tr>").join("")+'</tbody></table><div class="row" style="margin-top:10px"><button class="go" id="p-print">Vytlačiť lístky</button><button class="sh" id="p-copy">Kopírovať ako text</button></div>':
+'<table class="pintbl"><tbody>'+st.map(s=>"<tr><td>"+esc(s.name)+"</td><td>"+(has[s.id]?'<span class="ok">má PIN</span>':'<span class="bad">chýba</span>')+'</td><td style="text-align:right"><button class="sh" data-one="'+s.id+'" style="padding:2px 8px;font-size:13px">Nový PIN</button></td></tr>').join("")+"</tbody></table>";
+$("#c-box").innerHTML="<h2>PIN-y žiakov — "+esc(cls.name)+'</h2><p class="leg">Bez PIN-u žiak neodovzdá a neuvidí svoje odovzdania. Žiaci bez PIN-u: <b>'+miss+"</b> z "+st.length+". PIN platí vo všetkých projektoch, ktoré zdieľajú túto databázu.</p>"+'<div class="row"><button class="go" id="p-miss">Vytvoriť chýbajúce PIN-y</button><button class="sh" id="p-all">Nové PIN-y pre všetkých</button><button class="sh" id="p-x">Zavrieť</button></div><p class="err" id="p-e"></p>'+body;
+$("#c-modal").classList.add("on");$("#p-x").onclick=()=>{closeM();tLoad()};
+const gen=async(mode,sid)=>{try{const r=await tApi("pinsGen",{classId:cls.id,mode,studentId:sid});if(!r.pins.length){$("#p-e").textContent="Všetci žiaci už majú PIN.";return}T.ov.pinHas=Object.assign({},T.ov.pinHas,Object.fromEntries(r.pins.map(p=>[p.id,true])));pinDlg(r)}catch(e){$("#p-e").textContent=e.message}};
+$("#p-miss").onclick=()=>gen("missing");
+$("#p-all").onclick=()=>{if(confirm("Všetkým žiakom sa vytvorí nový PIN a staré prestanú platiť. Pokračovať?"))gen("all")};
+document.querySelectorAll("[data-one]").forEach(b=>b.onclick=()=>gen("one",b.dataset.one));
+if(res){$("#p-print").onclick=()=>printPins(res,cls);$("#p-copy").onclick=()=>{try{navigator.clipboard.writeText(res.pins.map(p=>p.name+"\t"+p.pin).join("\n"));$("#p-e").textContent="Skopírované."}catch(e){$("#p-e").textContent="Kopírovanie sa nepodarilo."}}}}
 function classDlg(edit){const cls=T.ov.cls;$("#c-box").innerHTML="<h2>"+(edit?"Upraviť triedu":"Nová trieda")+'</h2><label class="leg">Názov triedy (napr. 4.A 2026/27)</label><br><input type="text" id="c-n" maxlength="60" value="'+(edit?esc(cls.name):"")+'" style="width:100%"><label class="leg" style="display:block;margin-top:10px">Žiaci (jeden na riadok)</label><textarea id="c-l" rows="14">'+(edit?esc(cls.students.map(s=>s.name).join("\n")):"")+'</textarea><p class="leg">Poradie riadkov určuje identitu žiaka. Nové mená pridávaj na koniec a riadky nepreusporiadúvaj, inak sa odovzdania priradia nesprávnym žiakom. Prázdny riadok = neobsadené miesto.</p><p class="err" id="c-e"></p><div class="row"><button class="go" id="c-s">Uložiť</button><button class="sh" id="c-x">Zrušiť</button></div>';
 $("#c-modal").classList.add("on");$("#c-x").onclick=closeM;
 $("#c-s").onclick=async()=>{try{const r=await tApi("saveClass",{id:edit?cls.id:undefined,name:$("#c-n").value,lines:$("#c-l").value.split("\n")});closeM();await tLoad(r.id)}catch(e){$("#c-e").textContent=e.message}}}
 $("#t-go").onclick=tLogin;$("#t-pw").onkeydown=e=>{if(e.key==="Enter")tLogin()};
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeM()}));
-function view(){const t=location.hash==="#ucitel";$("#sec-teacher").hidden=!t;if(t){$("#sec-entry").hidden=true;$("#sec-main").hidden=true;$("#sec-home").hidden=true;$("#who").innerHTML="";stop();tView()}else renderEntry()}
+function tlink(t){const a=$("#lnkT");if(!a)return;a.href=t?"#":"#ucitel";a.innerHTML=t?'<i class="ti ti-arrow-left" aria-hidden="true"></i><span>Späť na žiacku stránku</span>':'<i class="ti ti-school" aria-hidden="true"></i><span>Učiteľský prehľad</span><i class="ti ti-arrow-right" aria-hidden="true"></i>'}
+function view(){const t=location.hash==="#ucitel";tlink(t);$("#sec-teacher").hidden=!t;if(t){$("#sec-entry").hidden=true;$("#sec-main").hidden=true;$("#sec-home").hidden=true;$("#who").innerHTML="";stop();tView()}else renderEntry()}
 window.addEventListener("hashchange",view);
 /* ---------- učebnica: tutoriály, infografiky, slovník ---------- */
 const TUT={
@@ -462,7 +486,7 @@ return'<div class="banner">'+heroScene()+'</div>'+
 function renderHome(){$("#homeOut").innerHTML=homeHtml(false);$("#homeIn").innerHTML=homeHtml(true)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go]");if(b)tab(b.dataset.go)});
 /* ---------- štart ---------- */
-async function enter(){await loadMine();renderTeam();renderNav();renderParams();stop();renderResult()}
+async function enter(){await loadMine();if(S.mine&&!S.mine.ok&&/^pin_/.test(S.mine.reason||"")){const r=S.mine.reason,l=S.mine.left;S.sid="";S.by="";S.mates=[];S.mine=null;clearPin();save();S.pinMsg=r==="pin_format"?"Zadaj znova svoj PIN.":pinText(r,l);renderEntry();return}renderTeam();renderNav();renderParams();stop();renderResult()}
 async function boot(){await loadCfg();renderEntry();if(S.cfg&&S.cfg.ok&&S.sid)enter()}
 renderHome();view();boot().then(()=>{if(location.hash==="#ucitel")view()});
 </script>
