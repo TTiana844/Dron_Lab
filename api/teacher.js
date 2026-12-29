@@ -4,6 +4,7 @@
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import { lessonScore } from "./_grade.js";
+import { pinKey, pinConfigured, makePin, setPins, pinHasMap } from "./_pin.js";
 import { dbConfigured, dbEnvNames, cmd, hgetall, getJSON, setJSON, newUniqueCode, PROJECT, subsKey, ovrKey } from "./_db.js";
 
 const LESSON_IDS = ["1.2", "2.1", "2.2"];
@@ -36,6 +37,7 @@ function buildTable(cls, subs, ovr) {
         cells, attempts, points: sc.points, calc: sc.grade, ovr: o, grade,
         lastBy: lastAtt ? lastAtt.byName || null : null,
         team: recs.some(r => r.members.length > 1),
+        review: recs.some(r => (r.attempts || []).some(a => a.review)),
         last: Math.max(0, ...recs.flatMap(r => (r.attempts || []).map(a => a.ts || 0)))
       };
     }
@@ -131,7 +133,7 @@ export default async function handler(req, res) {
             if (d) tableAll.push(...buildTable(d.cls, d.subs, d.ovr));
           }
         }
-        res.status(200).json({ project: PROJECT, projects, classes, activeId, cls, subs, ovr, table, tableAll });
+        res.status(200).json({ project: PROJECT, projects, classes, activeId, cls, subs, ovr, table, tableAll, pinHas: await pinHasMap(wanted) });
         return;
       }
 
@@ -185,11 +187,28 @@ export default async function handler(req, res) {
         return;
       }
 
+      case "pinsGen": {
+        if (!okClassId(body.classId)) { res.status(400).json({ error: "Neplatné id triedy." }); return; }
+        if (!pinConfigured()) { res.status(500).json({ error: "Vo Verceli chýba premenná PIN_SALT. Nastav ju a znovu nasaď projekt." }); return; }
+        const c = await getJSON(`class:${body.classId}`);
+        if (!c) { res.status(404).json({ error: "Trieda neexistuje." }); return; }
+        const mode = ["missing", "all", "one"].includes(body.mode) ? body.mode : "missing";
+        const has = await pinHasMap(c.id);
+        let targets = c.students.filter(s => s.name);
+        if (mode === "missing") targets = targets.filter(s => !has[s.id]);
+        if (mode === "one") targets = targets.filter(s => s.id === String(body.studentId));
+        const taken = new Set(), entries = [];
+        for (const s of targets) { const pin = makePin(taken); taken.add(pin); entries.push({ sid: s.id, pin, name: s.name }); }
+        await setPins(c.id, entries);
+        res.status(200).json({ ok: true, className: c.name, pins: entries.map(e => ({ id: e.sid, name: e.name, pin: e.pin })) });
+        return;
+      }
+
       case "deleteClass": {
         if (!okClassId(body.classId)) { res.status(400).json({ error: "Neplatné id triedy." }); return; }
         // Zmaže triedu a jej odovzdania/ručné známky vo VŠETKÝCH projektoch zdieľajúcich databázu
         const projs = (await cmd("SMEMBERS", "projects")) || [];
-        const keys = [`class:${body.classId}`];
+        const keys = [`class:${body.classId}`, pinKey(body.classId)];
         for (const pr of new Set([...projs, PROJECT])) keys.push(`subs:${pr}:${body.classId}`, `ovr:${pr}:${body.classId}`);
         await cmd("DEL", ...keys);
         await cmd("SREM", "classes", body.classId);

@@ -1,24 +1,25 @@
-// api/_grade.js — jedna známka za lekciu z troch úrovní (Základ, Výzva, Expert).
-// Základ splnený (3 z 3 prípadov) = známka 3. Vyššie úrovne ju vylepšujú.
+// api/_grade.js — jedna známka za lekciu z troch úrovní (Základ, Výzva, Expert), vážené bodovanie.
 // Všetky čísla sú v jednom bloku nižšie, aby sa dali ľahko upraviť.
 //
-// Body za lekciu (spolu 100), rozdelené rovnomerne medzi 3 prípady (A, B, C):
-//   Základ 60 b.  ->  60 = známka 3
-//   Výzva  18 b.  ->  78 = známka 2  (Výzva sa počíta, až keď je Základ splnený celý)
-//   Expert 22 b.  -> 100 = známka 1  (Expert sa počíta, až keď je Výzva splnená celá)
-// Pásma rovnaké ako v ostatných projektoch: 86–100 = 1, 70–85 = 2, 56–69 = 3, 40–55 = 4, 0–39 = 5.
+// Body za lekciu (spolu 100), v každej úrovni rozdelené rovnomerne medzi 3 prípady (A, B, C):
+//   Základ 60 b.,  Výzva 24 b.,  Expert 16 b.
+// Úrovne sa počítajú samostatne: náročnejšie úlohy majú svoju váhu aj vtedy, keď základ nie je splnený celý.
+// Známka: 90–100 = 1, 75–89 = 2, 50–74 = 3, 30–49 = 4, 0–29 = 5.
+// Jednotka vyžaduje celý Základ (3 z 3). Pri týchto váhach to platí samo (bez celého základu je max. 80 b.),
+// pravidlo je tu pre prípad, že by sa váhy alebo pásma neskôr zmenili.
+// Neodovzdaná lekcia (attempted = false) nemá žiadnu známku (nie automatickú päťku).
 
-export const POINTS = [60, 18, 22];
-export const gradeOf = p => (p >= 86 ? 1 : p >= 70 ? 2 : p >= 56 ? 3 : p >= 40 ? 4 : 5);
+export const POINTS = [60, 24, 16];
+export const BANDS = [[90, 1], [75, 2], [50, 3], [30, 4], [0, 5]]; // [od koľkých bodov, známka]
+export const gradeOf = p => BANDS.find(([min]) => p >= min)[1];
 
 // solved[úroveň] = pole 3 pravdivostných hodnôt pre prípady A, B, C (aspoň jeden pokus prešiel)
 export function lessonScore(solved, attempted = true) {
   const n = lv => (solved[lv] || []).filter(Boolean).length;
-  let pts = (POINTS[0] * n(0)) / 3;
-  if (n(0) === 3) {
-    pts += (POINTS[1] * n(1)) / 3;
-    if (n(1) === 3) pts += (POINTS[2] * n(2)) / 3;
-  }
+  let pts = 0;
+  for (let lv = 0; lv < POINTS.length; lv++) pts += (POINTS[lv] * n(lv)) / 3;
   pts = Math.round(pts * 10) / 10;
-  return { points: pts, grade: attempted ? gradeOf(pts) : null };
+  let grade = attempted ? gradeOf(pts) : null;
+  if (grade === 1 && n(0) !== 3) grade = 2;
+  return { points: pts, grade };
 }
