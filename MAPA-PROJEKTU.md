@@ -11,7 +11,9 @@ Dron_Lab/                      ← koreň repozitára
 ├── api/                       POVINNÉ   priečinok so serverovými funkciami
 │   ├── _db.js                 POVINNÉ   databáza (Upstash), triedy a kódy
 │   ├── _dron.js               POVINNÉ   výpočet simulátorov a semaforu
-│   ├── _grade.js              POVINNÉ   známka za lekciu (body 60/18/22)
+│   ├── _grade.js              POVINNÉ   známka za lekciu (body 60/24/16, pásma 90/75/50/30)
+│   ├── _pin.js                POVINNÉ   osobný PIN žiaka
+│   ├── _guard.js              POVINNÉ   limity a odhalenie pokusu o ovplyvnenie AI
 │   ├── config.js              POVINNÉ   načítanie triedy podľa kódu
 │   ├── evaluate.js            POVINNÉ   odovzdanie, semafor, komentár trénera
 │   ├── mine.js                POVINNÉ   „Moje odovzdania“ pre žiaka
@@ -42,13 +44,14 @@ Dron_Lab/                      ← koreň repozitára
 4. Dole **Commit changes**.
 5. Vercel → **Add New → Project** → vyber `Dron_Lab` → Framework preset **Other**, Build Command a Output Directory nechaj prázdne → Deploy.
 6. Vercel → Settings → Environment Variables (pozri nižšie) → po pridaní **Redeploy**.
-7. Otvor `tvoja-adresa.vercel.app/#ucitel`, prihlás sa a vytvor triedu.
+7. Otvor `tvoja-adresa.vercel.app`, klikni na veľké biele tlačidlo **Učiteľský prehľad** v hlavičke (alebo otvor `…/#ucitel`), prihlás sa a vytvor triedu. Potom **PIN-y žiakov** → *Vytvoriť chýbajúce PIN-y* → *Vytlačiť lístky*.
 
 ## 4. Premenné prostredia (Vercel → Settings → Environment Variables)
 | Premenná | Povinná | Poznámka |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | áno | kľúč pre komentár trénera (ak chýba, odovzdania sa ukladajú, len bez komentára) |
 | `TEACHER_PASSWORD` | áno | heslo do učiteľského pohľadu |
+| `PIN_SALT` | áno | dlhý náhodný text pre PIN-y žiakov; **rovnaký ako v ostatných projektoch** so spoločnou databázou, neskôr ho nemeň (inak prestanú platiť všetky PIN-y) |
 | `KV_REST_API_URL` a `KV_REST_API_TOKEN` | áno | Upstash Redis. Môžu mať aj názvy `UPSTASH_REDIS_REST_URL` a `UPSTASH_REDIS_REST_TOKEN`, alebo predponu (napr. `STORAGE_`). Použi **tú istú databázu** ako pri ostatných projektoch |
 | `EVAL_MODEL` | nie | model pre komentáre (predvolene Haiku 4.5) |
 | `ANTHROPIC_WORKSPACE_ID` | nie | len ak ho pri ostatných projektoch používaš |
@@ -63,7 +66,7 @@ Dron_Lab/                      ← koreň repozitára
 |---|---|---|
 | vzhľad alebo texty stránky | `src/index.template.html` | `node build.mjs`, nahraj nový `index.html` |
 | limity, prípady, výpočet simulátorov | `api/_dron.js` | `node build.mjs`, nahraj `index.html` **aj** `api/_dron.js` |
-| body a pásma známok | `api/_grade.js` | nahraj `api/_grade.js` |
+| body a pásma známok | `api/_grade.js` | nahraj `api/_grade.js` a uprav testy v `test/test.mjs` |
 | tón a dĺžku komentárov trénera | `api/evaluate.js` (funkcia `buildPrompt`) | nahraj `api/evaluate.js` |
 
 `node build.mjs` potrebuje Node.js (verzia 18 alebo novšia) na tvojom počítači. Ak ho nemáš, pošli mi zmenu a ja ti dám hotový `index.html`.
