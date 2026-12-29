@@ -24,19 +24,25 @@ t("2.2 A expert k=0 dur=2", evaluate("2.2","A",2,{k:0,dur:2}).pass, false);
 t("2.2 A expert k=0 dur=3", evaluate("2.2","A",2,{k:0,dur:3}).pass, true);
 t("neplatný parameter", evaluate("1.2","A",0,{R:57}).error, "Neplatné parametre.");
 t("nepovolené pole sa ignoruje", evaluate("1.2","A",0,{R:100,beat:3}).params.beat, 9);
-// známky: základ = 3, vyššie úrovne vylepšujú
+// známky: vážené bodovanie Základ 60 + Výzva 24 + Expert 16; pásma 90 / 75 / 50 / 30
 const S = (a,b,c) => [a,b,c].map(n => [0,1,2].map(i => i < n));
 const g = (a,b,c) => { const r = lessonScore(S(a,b,c)); return r.points + " b. -> " + r.grade; };
-t("základ 3/3", g(3,0,0), "60 b. -> 3");
-t("základ 2/3", g(2,0,0), "40 b. -> 4");
-t("základ 1/3", g(1,0,0), "20 b. -> 5");
-t("základ 3 + výzva 1", g(3,1,0), "66 b. -> 3");
-t("základ 3 + výzva 2", g(3,2,0), "72 b. -> 2");
-t("základ 3 + výzva 3", g(3,3,0), "78 b. -> 2");
-t("základ 3 + výzva 3 + expert 1", g(3,3,1), "85.3 b. -> 2");
-t("základ 3 + výzva 3 + expert 2", g(3,3,2), "92.7 b. -> 1");
-t("základ 3 + výzva 3 + expert 3", g(3,3,3), "100 b. -> 1");
-t("výzva bez celého základu sa nepočíta", g(2,3,3), "40 b. -> 4");
-t("expert bez celej výzvy sa nepočíta", g(3,2,3), "72 b. -> 2");
+t("3/3 + 3/3 + 3/3", g(3,3,3), "100 b. -> 1");
+t("3/3 + 3/3 + –", g(3,3,0), "84 b. -> 2");
+t("3/3 + – + –", g(3,0,0), "60 b. -> 3");
+t("2/3 + – + –", g(2,0,0), "40 b. -> 4");
+t("1/3 + – + –", g(1,0,0), "20 b. -> 5");
+t("2/3 + 3/3 + 3/3 (lekcia 2.2: 8 z 9 prípadov) -> 2, nie 4", g(2,3,3), "80 b. -> 2");
+t("1/3 + 3/3 + –", g(1,3,0), "44 b. -> 4");
+t("– + – + 3/3", g(0,0,3), "16 b. -> 5");
+t("základ 3 + výzva 1", g(3,1,0), "68 b. -> 3");
+t("základ 3 + výzva 2", g(3,2,0), "76 b. -> 2");
+t("základ 3 + výzva 3 + expert 1 (tesne pod 90)", g(3,3,1), "89.3 b. -> 2");
+t("základ 3 + výzva 3 + expert 2", g(3,3,2), "94.7 b. -> 1");
+// okrajové prípady podľa návrhu: náročnejšie úrovne sa počítajú aj pri neúplnom základe
+t("okraj: základ 0/3, výzva 3/3, expert 3/3", g(0,3,3), "40 b. -> 4");
+t("okraj: základ 1/3, výzva 3/3, expert 3/3", g(1,3,3), "60 b. -> 3");
+t("neodovzdaná lekcia nemá známku", lessonScore(S(0,0,0), false).grade, null);
+t("jednotka vyžaduje celý základ", lessonScore(S(2,3,3)).grade <= 2 ? "nie je 1" : "je 1", "nie je 1");
 console.log(bad ? "\nZLYHALO: " + bad : "\nVšetky testy prešli.");
 process.exit(bad ? 1 : 0);
